@@ -219,7 +219,7 @@
     <string name="download">Scarica</string>
     <string name="not_enough_space">Non hai abbastanza spazio</string>
     <string name="where_does_the_system_come">Da dove vuoi scaricare il sistema?</string>
-    <string name="a_container_is_one_harmonyos">Un container gira una versione di Android</string>
+    <string name="a_container_is_one_harmonyos">Un container gira una versione di HarmonyOS</string>
     <string name="download_from_huawei">Scarica dai server HUAWEI</string>
     <string name="the_official_package_from_huaweis">Scarica il pacchetto ufficiale proveniente direttamente dal server HUAWEI.</string>
     <string name="a_saved_firmware">Un firmware locale</string>
@@ -233,6 +233,11 @@
     <string name="create_it_like_this">Vuoi crearlo cosi\'?</string>
     <string name="the_download_goes_on_with">Il download prosegue anche con lo schermo spento.</string>
     <string name="a_moment_and_it_is">Un momento...</string>
+    <string name="choose_the_zip">Scegli il file ZIP</string>
+    <string name="the_full_package_update_full">Qui mi serve il pacchetto completo (update_full_base.zip).</string>
+    <string name="reading">Controllo il file…</string>
+    <string name="tap_to_choose">Clicca qui per scegliere il file</string>
+    <string name="what_is_it_called">Come vuoi chiamare il container?</string>
     <string name="name">Nome</string>
     <string name="system">Sistema</string>
     <string name="from_an_address">Da un indirizzo</string>
@@ -251,11 +256,13 @@
     <string name="stop_2">Ferma</string>
     <string name="open">Apri</string>
     <string name="try_again">Riprova</string>
+    <string name="goes_on_with_the_screen">Il download continuera\' anche con lo schermo spento. Puoi controllare il progresso nella barra delle notifiche.</string>
+    <string name="can_be_started_now">Puo\' essere avviato</string>
     <string name="check_the_firmware">Controllo il firmware</string>
     <string name="download_and_unpack">Scarico e unzippo</string>
     <string name="unpack">Sto estraendo</string>
     <string name="unpack_the_rest">Sto estraendo il resto</string>
-    <string name="adapt_it_to_the_phone">Sto adattando il firmware al tuo telefono</string>
+    <string name="adapt_it_to_the_phone">Adatto il firmware al tuo telefono</string>
     <string name="make_the_security_chip">Sto creando il chip di sicurezza</string>
     <string name="finish">Finito!</string>
 
