@@ -27,4 +27,97 @@
     <string name="free_space">Spazio libero</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
     <string name="needs">%1$s · Servono %2$s.</string>
+    <string name="only_adreno_and_mali_are_supported">HarmonyOS riesce a renderizzare solo su GPU Adreno (Snapdragon) e GPU Mali o Immortalis recenti, come il Mali-G310, G610 and G710 e così via..</string>
+    <string name="linux_4_19_or_newer">Serve la versione del kernel Linux 4.19 o più recente.</string>
+    <string name="not_enough_memory">Non hai abbastanza RAM</string>
+    <string name="memory_too_low">Servono almeno 6GB di RAM. Su dispositivi con poca RAM, Android chiude Droidmony mentre HarmonyOS è in fase di avvio.</string>
+    <string name="memory_tight">6GB sono praticamente il margine per far avviare HarmonyOS, e Android potrebbe chiudere Droidmony sotto carico. E\' consigliato usare un telefono con più di 8GB di RAM.</string>
+    <!-- %1$s: a size, like 7 GB -->
+    <string name="creating_a_container_takes_make">Creare un container occupera\' %1$s. Libera un po\' di spazio prima.</string>
+    <string name="lift_the_battery_limit">Rimuovi il limite della batteria</string>
+    <string name="android_stops_apps_to_save">Android ferma le applicazioni per risparmiare energia, e quindi HarmonyOS si ferma quando spegni lo schermo oppure quando apri un\'altra applicazione.</string>
+    <string name="no_limit">Nessun limite</string>
+    <string name="limited">Limitato</string>
+    <string name="android_leaves_droidmony_running">Android lascia girare Droidmony.</string>
+    <string name="tap_lift_the_limit_and">Clicca su “Rimuovi il limite della batteria” e consenti il popup.</string>
+    <string name="lift_the_limit_on_processes">Rimuovi il limite sui processi</string>
+    <string name="android_allows_32_child_processes">Android permette solo 32 processi child. HarmonyOS ha bisogno più di 100 processi, e vengono terminate se ne sono troppi.</string>
+    <string name="what_droidmony_may_use">Cosa potrebbe usare Droidmony</string>
+    <string name="notifications">Notifiche</string>
+    <string name="progress_of_a_download_and">Serve per mostrare il progresso durante il download e dei container in esecuzione.</string>
+    <string name="camera_and_microphone">Camera e microfono</string>
+    <string name="for_the_apps_inside_harmonyos">Per le applicazioni all\'intero di HarmonyOS</string>
+    <string name="location">Posizione</string>
+    <string name="only_for_the_name_of">Serve soltanto per il nome del WI-Fi.</string>
+    <string name="all_is_ready">E\' tutto pronto!</string>
+    <string name="a_limit_is_still_on">C\'e\' ancora un limite</string>
+    <string name="next_comes_a_container_one">Il prossimo passaggio è creare un container, ovvero HarmonyOS.</string>
+    <string name="battery_limit">Limite della batteria</string>
+    <string name="limit_on_processes">Limite sui processi</string>
+    <string name="create_one_later">Creane uno dopo</string>
+    <string name="never_auto_sleeping_apps">Never auto sleeping apps</string>
+    <string name="add_droidmony_to_the_list">Aggiungi Droidmony alla lista</string>
+    <string name="background_autostart">Avvio automatico in background</string>
+    <string name="switch_it_on_for_droidmony">Attivalo per Droidmony</string>
+    <string name="disable_child_process_restrictions">Disattiva i limiti sui processi child</string>
+    <string name="harmonyos_can_start_all_its">HarmonyOS può avviare i suoi processi.</string>
+    <string name="the_menu_is_open">Il menu e\' aperto</string>
+    <string name="these_buttons_work_while_harmonyos">Questi tasti funzionano quando gira HarmonyOS.</string>
+    <string name="back">Indietro</string>
+    <string name="lock">Blocca</string>
+    <string name="keyboard">Tastiera</string>
+    <string name="meter">Meter</string>
+    <string name="stay_on">Rimani acceso</string>
+    <string name="close">Chiudi</string>
+
+    <!-- %1$s: name of a switch in Android's settings, in Android's language -->
+    <string name="quoted">“%1$s”</string>
+
+    <!-- ==== List of containers ==== -->
+
+    <string name="create">Crea</string>
+    <string name="no_container_yet">Non ci sono ancora containers.</string>
+    <string name="one_container_is_one_harmonyos">Un container incorpora HarmonyOS, assieme ai suoi dati.</string>
+    <string name="create_the_first_one">Crea il primo container</string>
+    <string name="frame_rate">Framerate</string>
+    <string name="memory">Memoria</string>
+    <string name="force_it_to_stop">Vuoi forzare l\'arresto?</string>
+    <string name="what_has_not_been_saved">Quello che non hai salvato verrà perso.</string>
+    <string name="force_stop">Forza l\'arresto</string>
+    <string name="start">Avvia</string>
+    <string name="recovery">Recovery</string>
+    <string name="show">Mostra</string>
+    <string name="force">Forza</string>
+    <string name="off">Off</string>
+    <string name="stopped">Non in esecuzione</string>
+    <string name="done_containers">Fatto</string>
+    <string name="waiting_for_the_network">Attendo la connessione...</string>
+    <string name="under_a_minute_left">meno di un minuto...</string>
+    <!-- %1$s: minutes -->
+    <string name="about_min_left">Mancano %1$s minuti</string>
+    <string name="settings">Impostazioni</string>
+
+    <!-- ==== Making a container ==== -->
+
+    <!-- %1$s: name of the other container -->
+    <string name="copy_of">Copy of %1$s</string>
+    <string name="download_over_mobile_data">Vuoi scaricare il pacchetto tramite dati mobili?</string>
+    <!-- %1$s: a size, like 7 GB -->
+    <string name="about_will_be_used_wi">Circa %1$s verranno scaricati. E\' consigliato utilizzare il WI-FI.</string>
+    <string name="download">Scarica</string>
+    <string name="not_enough_space">Not enough space</string>
+    <string name="where_does_the_system_come">Where does the system come from?</string>
+    <string name="a_container_is_one_harmonyos">A container is one HarmonyOS of its own.</string>
+    <string name="download_from_huawei">Scarica dai server HUAWEI</string>
+    <string name="the_official_package_from_huaweis">Scarica il pacchetto ufficiale proveniente direttamente dal server HUAWEI.</string>
+    <string name="a_saved_firmware">A saved firmware</string>
+    <string name="choose_its_zip_file">Choose its zip file</string>
+    <string name="from_a_container">From a container</string>
+    <string name="shares_its_system_or_copies">Shares its system, or copies all of it</string>
+    <string name="which_harmonyos">Which HarmonyOS?</string>
+    <string name="a_phones_fits_this_screen">A phone\'s fits this screen; a computer\'s has a desktop with windows.</string>
+    <string name="another_address">Another address</string>
+    <string name="a_full_package_on_a">A full package on a HUAWEI server</string>
+
+
 </resources>
