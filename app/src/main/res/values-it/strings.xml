@@ -270,6 +270,7 @@
     <string name="saved_firmware_list">Pacchetti salvati</string>
     <string name="local_firmware_packages_note">Gestisci i vari pacchetti</string>
     <string name="local_firmware_packages">Pacchetti firmware locali</string>
+    <string name="firmware_cache_folder_note">I firmware sono salvati nella cartella %1$s.</string>
 
     <!-- ==== Logs ==== -->
 
