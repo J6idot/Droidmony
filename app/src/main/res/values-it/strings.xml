@@ -38,10 +38,10 @@
     <string name="android_stops_apps_to_save">Android ferma le applicazioni per risparmiare energia, e quindi HarmonyOS si ferma quando spegni lo schermo oppure quando apri un\'altra applicazione.</string>
     <string name="no_limit">Nessun limite</string>
     <string name="limited">Limitato</string>
-    <string name="android_leaves_droidmony_running">Android lascia girare Droidmony.</string>
+    <string name="android_leaves_droidmony_running">Android lasciera\' girare Droidmony.</string>
     <string name="tap_lift_the_limit_and">Clicca su “Rimuovi il limite della batteria” e consenti il popup.</string>
     <string name="lift_the_limit_on_processes">Rimuovi il limite sui processi</string>
-    <string name="android_allows_32_child_processes">Android permette solo 32 processi child. HarmonyOS ha bisogno più di 100 processi, e vengono terminate se ne sono troppi.</string>
+    <string name="android_allows_32_child_processes">Android permette solo 32 processi child. HarmonyOS utilizza più di 100 processi, e vengono terminati se ne sono troppi.</string>
     <string name="what_droidmony_may_use">Cosa potrebbe usare Droidmony</string>
     <string name="notifications">Notifiche</string>
     <string name="progress_of_a_download_and">Serve per mostrare il progresso durante il download e dei container in esecuzione.</string>
@@ -55,7 +55,6 @@
     <string name="battery_limit">Limite della batteria</string>
     <string name="limit_on_processes">Limite sui processi</string>
     <string name="create_one_later">Creane uno dopo</string>
-    <string name="never_auto_sleeping_apps">Never auto sleeping apps</string>
     <string name="add_droidmony_to_the_list">Aggiungi Droidmony alla lista</string>
     <string name="background_autostart">Avvio automatico in background</string>
     <string name="switch_it_on_for_droidmony">Attivalo per Droidmony</string>
@@ -100,24 +99,52 @@
     <!-- ==== Making a container ==== -->
 
     <!-- %1$s: name of the other container -->
-    <string name="copy_of">Copy of %1$s</string>
+    <string name="copy_of">Copia di %1$s</string>
     <string name="download_over_mobile_data">Vuoi scaricare il pacchetto tramite dati mobili?</string>
     <!-- %1$s: a size, like 7 GB -->
     <string name="about_will_be_used_wi">Circa %1$s verranno scaricati. E\' consigliato utilizzare il WI-FI.</string>
     <string name="download">Scarica</string>
-    <string name="not_enough_space">Not enough space</string>
+    <string name="not_enough_space">Non hai abbastanza spazio</string>
     <string name="where_does_the_system_come">Where does the system come from?</string>
     <string name="a_container_is_one_harmonyos">A container is one HarmonyOS of its own.</string>
     <string name="download_from_huawei">Scarica dai server HUAWEI</string>
     <string name="the_official_package_from_huaweis">Scarica il pacchetto ufficiale proveniente direttamente dal server HUAWEI.</string>
-    <string name="a_saved_firmware">A saved firmware</string>
-    <string name="choose_its_zip_file">Choose its zip file</string>
-    <string name="from_a_container">From a container</string>
-    <string name="shares_its_system_or_copies">Shares its system, or copies all of it</string>
-    <string name="which_harmonyos">Which HarmonyOS?</string>
-    <string name="a_phones_fits_this_screen">A phone\'s fits this screen; a computer\'s has a desktop with windows.</string>
-    <string name="another_address">Another address</string>
-    <string name="a_full_package_on_a">A full package on a HUAWEI server</string>
+    <string name="a_saved_firmware">Un firmware locale</string>
+    <string name="choose_its_zip_file">Scegli il file ZIP</string>
+    <string name="from_a_container">Da un container</string>
+    <string name="shares_its_system_or_copies">Condivide il sistema assieme ai suoi file</string>
+    <string name="which_harmonyos">Quale HarmonyOS?</string>
+    <string name="another_address">Un altro indirizzo</string>
+    <string name="a_full_package_on_a">Un pacchetto completo contenuto nei server HUAWEI.</string>
+    <string name="can_be_changed_at_any">Puoi cambiarlo in qualsiasi momento.</string>
+    <string name="create_it_like_this">Vuoi crearlo cosi\'?</string>
+    <string name="the_download_goes_on_with">Il download prosegue anche con lo schermo spento.</string>
+    <string name="a_moment_and_it_is">Un momento...</string>
+    <string name="name">Nome</string>
+    <string name="system">Sistema</string>
+    <string name="from_an_address">Da un indirizzo</string>
+    <string name="copied">Copiato</string>
+    <string name="space">Spazio</string>
+    <!-- %1$s: a size, like 7 GB -->
+    <string name="free">%1$s liberi</string>
+    <!-- %1$s: a size, like 7 GB; %2$s: a size, like 7 GB -->
+    <string name="while_it_is_made_about">%1$s while it is made, about %2$s afterwards</string>
+    <string name="stop">Vuoi fermare il processo?</string>
+    <string name="what_has_been_made_so">Se fermi il processo, tutto quello che e\' stato creato fin\'ora verra\' eliminato.</string>
+    <string name="stop_create">Ferma</string>
+    <string name="creating_the_container">Creo il container</string>
+    <string name="ready">Pronto</string>
+    <string name="stopping">Spegnimento…</string>
+    <string name="stop_2">Ferma</string>
+    <string name="open">Apri</string>
+    <string name="try_again">Riprova</string>
+    <string name="check_the_firmware">Check the firmware</string>
+    <string name="download_and_unpack">Scarico e estraggo</string>
+    <string name="unpack">Sto estraendo</string>
+    <string name="unpack_the_rest">Estrai il resto</string>
+    <string name="adapt_it_to_the_phone">Adatto il firmware al tuo telefono</string>
+    <string name="make_the_security_chip">Creo il chip di sicurezza</string>
+    <string name="finish">Finito</string>
 
 
 </resources>
