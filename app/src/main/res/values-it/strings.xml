@@ -68,7 +68,19 @@
     <string name="meter">Meter</string>
     <string name="stay_on">Rimani acceso</string>
     <string name="close">Chiudi</string>
-
+    <string name="open_the_menu_with_three">Apri il menu con 3 dita</string>
+    <string name="open_the_menu_with_the">Apri il menu con il tasto</string>
+    <string name="while_harmonyos_runs_this_gesture">Mentre usi HarmonyOS, questa gesture apre il menu con la tastiera, il tasto di blocco etc.</string>
+    <string name="while_harmonyos_runs_this_button">Mentre usi HarmonyOS, questo tasto apre il menu con la tastiera, il tasto di blocco etc. Puoi trascinarlo ovunque tu voglia!</string>
+    <string name="done_practice">Fatto</string>
+    <string name="try_it_now">Prova ora!</string>
+    <string name="the_same_swipe_opens_the">Lo stesso swipe apre sempre il menu\' quando sei su HarmonyOS.</string>
+    <string name="the_same_button_is_there">Lo stesso tasto e\' presente quando sei su HarmonyOS.</string>
+    <string name="tap_the_round_button_on">Clicca il cerchio sullo schermo</string>
+    <string name="put_three_fingers_on_the_practice">Metti tre dita sulla parte superiore dello schermo e scorri verso il basso.</string>
+    <string name="does_the_gesture_get_in">Non riesci ad usare bene la gesture?</string>
+    <string name="if_three_fingers_already_do">Se la gesture fa gia\' qualcos\'altro in Android, ad esempio uno screenshot, usa il tasto sullo schermo. Può essere modificato in seguito nelle impostazioni</string>
+    <string name="use_a_button_on_the">Usa il tasto sullo schermo</string>
     <!-- %1$s: name of a switch in Android's settings, in Android's language -->
     <string name="quoted">“%1$s”</string>
 
