@@ -109,13 +109,13 @@ object Installer {
                 } else {
                     NetSource(url, { stop }, { w -> main.post { waiting = w } }).use { ns ->
                         val p = Firmware.look(ns)
-                        val already = FirmwareStore.findPartial(scan, offer ?: p.offer, url)?.downloaded ?: 0L
+                        val already = FirmwareStore.findPartial(scan, offer ?: p.exactOffer, url)?.downloaded ?: 0L
                         val need = Firmware.room(p.offer?.kind ?: kind).first + maxOf(0L, ns.size - already)
                         if (free(c) < need) throw IOException(say(R.string.not_enough_space_needed, Meter.size(need)))
                         at(1)
                         if (already > 0L) on(already.toFloat() / ns.size.coerceAtLeast(1), "${Meter.size(already)} / ${Meter.size(ns.size)}")
                         var seen = already; var then = System.nanoTime(); var pace = 0.0
-                        val saved = FirmwareStore.downloadToCache(c, ns, url, offer ?: p.offer, p, { stop }) { done, total ->
+                        val saved = FirmwareStore.downloadToCache(c, ns, url, offer ?: p.exactOffer, p, { stop }) { done, total ->
                             if (stop) throw Stopped()
                             val t = System.nanoTime()
                             if (t - then > 700_000_000L) {
@@ -139,7 +139,7 @@ object Installer {
             main.post { speed = 0; left = null }; at(2 + baseStep); while (now?.isDone == false) { on(null, what); Thread.sleep(300) }; rest(); hands.shutdown(); if (!File(part, "recovery/bin/updater").exists()) log("no recovery program")
             at(3 + baseStep); val k = pack.offer?.kind ?: Firmware.kind(root); val mine = { java.util.zip.GZIPInputStream(c.assets.open("msh.bin").buffered()) }; Firmware.adjust(part, k, mine); mine().use { Firmware.lay(it, "recovery", File(part, "recovery")) }
             at(4 + baseStep); Chip.provision(File(root, "dev/msh_tee"))
-            at(5 + baseStep); val conf = Fleet.adopt("", k, name); conf[Fleet.VERSION] = pack.offer?.version ?: pack.version; conf[Fleet.MODEL] = pack.offer?.name ?: pack.model.substringBefore(';'); val r = born(c, k, if (usedLocal) "file" else "net"); r[Record.VERSION] = conf[Fleet.VERSION]; r[Record.MODEL] = conf[Fleet.MODEL]; r[Record.PACKAGE] = pack.version; r[Record.CODES] = pack.model; r[Record.SOURCE] = pack.offer?.id ?: from.name; r[Record.SIZE] = "${pack.size}"; Record.write(part, r); val to = Store.folder(c, id); if (!part.renameTo(to)) throw IOException("$to"); Store.write(Store.confFile(c, id), conf.toString())
+            at(5 + baseStep); val conf = Fleet.adopt("", k, name); conf[Fleet.VERSION] = pack.offerVersion; conf[Fleet.MODEL] = pack.offer?.name ?: pack.model.substringBefore(';'); val r = born(c, k, if (usedLocal) "file" else "net"); r[Record.VERSION] = conf[Fleet.VERSION]; r[Record.MODEL] = conf[Fleet.MODEL]; r[Record.PACKAGE] = pack.version; r[Record.CODES] = pack.model; r[Record.SOURCE] = pack.exactOffer?.id ?: from.name; r[Record.SIZE] = "${pack.size}"; Record.write(part, r); val to = Store.folder(c, id); if (!part.renameTo(to)) throw IOException("$to"); Store.write(Store.confFile(c, id), conf.toString())
         }
     }
     private fun Job.log(t: String) { main.post { log.add(t) } }

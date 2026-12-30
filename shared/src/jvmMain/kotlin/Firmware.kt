@@ -72,15 +72,18 @@ class NetSource(address: String, private val stop: () -> Boolean = { false }, pr
 
 /** What a package says about itself, and where its big file lies. */
 class Pack(val model: String, val code: String, val at: Long, val packed: Long, val size: Long) {
-    /** 20700107 is 7.0.0.107 */
+    /** 20700130 is 7.0.0.130 */
     val version get() = Regex("^\\d(\\d\\d)(\\d)(\\d)(\\d{3})$").find(code.trim())?.let { m -> m.groupValues.drop(1).joinToString(".") { it.toInt().toString() } } ?: code
     val offer get() = Firmware.offers.firstOrNull { o -> o.model.split(';').any { it.isNotEmpty() && it in model.split(';') } }
+    /** The offer that matches both model and base version (e.g. 7.0.0.130 for "7.0.0.130 SP6"). */
+    val exactOffer get() = Firmware.offers.firstOrNull { o -> o.model.split(';').any { it.isNotEmpty() && it in model.split(';') } && o.version.substringBefore(' ') == version }
+    val offerVersion get() = exactOffer?.version ?: version
 }
 
 object Firmware {
     private const val HOST = "https://update.dbankcdn.com/download/data/pub_13/HWHOTA_hota_900_9"
     val offers = listOf(
-        Offer("pura70-7.0.0.107", "Pura 70 Pro+", "7.0.0.107 SP8", "phone", "HBN-AL00;HBN-AL10;HBN-AL80", "$HOST/6e/v3/v8JuxUb2TBejup8P2vgrrQ/full/update_full_base.zip", 7050120690),
+        Offer("pura70-7.0.0.130", "Pura 70 Pro+", "7.0.0.130 SP6", "phone", "HBN-AL00;HBN-AL10;HBN-AL80", "$HOST/58/v3/i9vidU6KR1WWqSBqAhrgtw/full/update_full_base.zip", 7117321302),
         Offer("matebook-7.0.0.105", "MateBook Pro", "7.0.0.105 SP10", "pc", "HAD-W24", "$HOST/b3/v3/1T3Rl5lJSrmu4ysms3HOZw/full/update_full_base.zip", 11960779168),
     )
     const val MIN_PACKAGE_BYTES = 512L shl 20
@@ -113,7 +116,7 @@ object Firmware {
     }
 
     fun cacheName(offer: Offer?, pack: Pack?, url: String): String {
-        val known = offer?.id ?: pack?.offer?.id
+        val known = offer?.id ?: pack?.exactOffer?.id
         val raw = known ?: run {
             val clean = url.trim()
             if (clean.isNotEmpty()) {
@@ -397,6 +400,14 @@ object Firmware {
 
     /** "pc" for the HarmonyOS of a computer, by its own words. */
     fun kind(root: File): String { for (d in listOf("sys_prod/etc/param", "system/etc/param", "vendor/etc/param", "chip_prod/etc/param")) for (f in File(root, d).listFiles()?.filter { it.name.endsWith(".para") }?.sorted() ?: continue) for (l in f.readLines()) if (l.substringBefore('=').trim() == "const.product.devicetype") l.substringAfter('=').trim().trim('"').let { if (it == "2in1") return "pc"; if (it == "phone") return "phone" }; return "phone" }
+
+    /**
+     * What Huawei's kernel tells about the sound chip, below /proc/device-tree/audio_hw_config: the phone's short name and the chip's, both taken from the names of the firmware's own files. The part that finishes the
+     * sound of a film (record_post_edit) finds its settings by the first and does not start without the second. Empty for a firmware without that part: other programs would look for more behind the names.
+     */
+    fun sound(root: File): Map<String, String> { val etc = File(root, "chip_prod/etc/audio"); if (!File(root, "vendor/lib64/librecord_post_edit.z.so").exists()) return emptyMap()
+        val name = File(etc, "algorithm").list()?.mapNotNull { Regex("algorithm_([A-Za-z0-9]+)_normal\\.xml").matchEntire(it)?.groupValues?.get(1) }?.minOrNull() ?: return emptyMap()
+        val chip = etc.listFiles()?.filter { File(it, "mixer_paths_$name.xml").exists() }?.minOfOrNull { it.name } ?: return emptyMap(); return mapOf("product_name" to "$name\u0000", "codec_name" to "$chip\u0000") }
 
     /** Everything after the images are laid out below dir/root, once: `mine` opens msh's archive (build.sh), which also has the numbers of the runtime. */
     fun adjust(dir: File, kind: String, mine: () -> InputStream) { val root = File(dir, "root")

@@ -18,7 +18,7 @@ The method is the one iDroid (github.com/tiann/iDroid) made known for Android on
 | Screen, touch, sound, video | `drivers/`, `native/`, `protocol/` | HarmonyOS' allocator, composer, sound and codec drivers are ours and talk to the app: pictures are handed to Android's compositor without a copy, sound goes to AAudio, video is decoded by MediaCodec |
 | GPU | `drivers/vulkan/icd.cc`, `drivers/mesa/` | Mesa's Turnip on `/dev/kgsl-3d0`, behind a front that adds what HarmonyOS asks of a Vulkan driver |
 
-**Protection of the phone:** programs of HarmonyOS can signal only processes of this runtime; nothing is written to the real `/proc/sys` or `/sys`; `reboot` only ends or restarts HarmonyOS, mounts are kept per process inside the runtime, namespaces do nothing.
+**Protection of the phone:** programs of HarmonyOS can signal only processes of this runtime; nothing is written to the real `/proc/sys` or `/sys`; `reboot` only ends or restarts HarmonyOS, mounts are kept per process inside the runtime, namespaces do nothing. `madvise` is called from a page that belongs to no file (`runtime/sys.cc`): Android kernels from before autumn 2025 crash, and restart the phone, when a library's last pages are given back by code from a file whose path is longer than 63 letters, as all in a container are. HarmonyOS 7.0.0.130 does that at its start.
 
 **Permissions the app asks for:** INTERNET, ACCESS_NETWORK_STATE, ACCESS_WIFI_STATE, READ_BASIC_PHONE_STATE, camera and microphone when they are used, and location, without which Android does not tell the name of the Wi-Fi. If location is refused, the network is shown under a stand-in name.
 
@@ -129,7 +129,7 @@ Time and time zone, battery and charging, Wi-Fi and mobile network with the arro
 * Films are encoded by the phone's chip (`drivers/video/omx.cc`, MediaCodec), sound comes from AAudio's microphone. HDR films are ordinary pictures placed in HLG (BT.2408), not more light. HarmonyOS gives the times of the pictures in nanoseconds from the start of the film; taken for microseconds they made the encoder spend 220 instead of 34 Mbit/s.
 
 ## What is not real
-* **Security chip**: software (`chip/`). The attestation is signed by our own CA, "msh software attestation (not a Huawei device)". Its secrets are in `root/dev/msh_tee`; whoever can read the app's files can read them.
+* **Security chip**: software (`chip/`). The attestation is signed by our own CA, "msh software attestation (not a Huawei device)". Its secrets are in `root/dev/msh_tee`; whoever can read the app's files can read them. Until 7.0.0.107 HarmonyOS asks a driver about PINs (`user_auth_host`); from 7.0.0.130 on its service `useriam` asks the chip's program directly, through `libteec.so`. Both reach the same engine: `chip/teec.c` passes the service's requests on to `chip/user_auth_tee.cpp`.
 * **AppGallery** asks the security chip for a certificate that Huawei puts into its own devices. There is none here, so its downloads fail ([details](appgallery.md)); signing in with a HUAWEI ID and Cloud work.
 * **Checks on files** (fs-verity, code signatures, labels) are answered, not enforced.
 * **SIM**: the numbers of the card (IMSI, ICCID) are made up, zeros behind the operator's code. Calls and SMS do not work.

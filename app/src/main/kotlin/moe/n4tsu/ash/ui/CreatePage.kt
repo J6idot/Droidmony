@@ -123,12 +123,12 @@ import kotlinx.coroutines.*
             }
             "file" -> Question(R.drawable.ic_upload_file, t(R.string.choose_the_zip), t(R.string.the_full_package_update_full)) {
                 val f = file
-                Card({ if (!reading) choose.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Modifier.fillMaxWidth(), shape = RoundedCornerShape(36.dp), colors = if (f != null) CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer) else CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceBright)) { Box(Modifier.padding(24.dp)) { Head(if (reading) t(R.string.reading) else if (f != null) hint0(f.pack!!) else t(R.string.tap_to_choose), if (f != null) "${f.pack!!.offer?.version ?: f.pack.version} · ${Meter.size(f.pack.packed)}\n${f.name}" else "", { if (reading) Busy(64.dp) else if (f != null) Face(pc, true) else Art(R.drawable.ic_folder, 64.dp) }) } }
+                Card({ if (!reading) choose.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }, Modifier.fillMaxWidth(), shape = RoundedCornerShape(36.dp), colors = if (f != null) CardDefaults.cardColors(MaterialTheme.colorScheme.primaryContainer, MaterialTheme.colorScheme.onPrimaryContainer) else CardDefaults.cardColors(MaterialTheme.colorScheme.surfaceBright)) { Box(Modifier.padding(24.dp)) { Head(if (reading) t(R.string.reading) else if (f != null) hint0(f.pack!!) else t(R.string.tap_to_choose), if (f != null) "${f.pack!!.offerVersion} · ${Meter.size(f.pack.packed)}\n${f.name}" else "", { if (reading) Busy(64.dp) else if (f != null) Face(pc, true) else Art(R.drawable.ic_folder, 64.dp) }) } }
                 if (scan.packages.isNotEmpty()) {
                     Group(t(R.string.saved_firmware_list)) {
                         for (pkg in scan.packages) {
                             val on = f?.name == pkg.name && ((f.uri != null && f.uri == pkg.uri) || (f.file != null && f.file == pkg.file))
-                            pick(if (pkg.pack.offer?.kind == "pc") R.drawable.ic_laptop_mac else R.drawable.ic_phone_android, "${hint0(pkg.pack)} (${pkg.pack.offer?.version ?: pkg.pack.version})", "${Meter.size(pkg.size)} · ${pkg.location}", on) { wrong = null; file = pkg.toFirm() }
+                            pick(if (pkg.pack.offer?.kind == "pc") R.drawable.ic_laptop_mac else R.drawable.ic_phone_android, "${hint0(pkg.pack)} (${pkg.pack.offerVersion})", "${Meter.size(pkg.size)} · ${pkg.location}", on) { wrong = null; file = pkg.toFirm() }
                         }
                     }
                 }
@@ -142,7 +142,7 @@ import kotlinx.coroutines.*
             else -> Question(R.drawable.ic_check_circle, t(R.string.create_it_like_this), if (way == "net" && cachedHit == null) t(R.string.the_download_goes_on_with) else t(R.string.a_moment_and_it_is)) {
                 Group {
                     info(R.drawable.ic_sell, l.t(R.string.name), name.trim().ifEmpty { hint })
-                    info(R.drawable.ic_layers, l.t(R.string.system), when (way) { "net" -> net?.let { "${it.name}\n${it.version}" } ?: l.t(R.string.from_an_address); "file" -> file?.pack?.let { hint0(it) + "\n" + (it.offer?.version ?: it.version) } ?: ""; else -> source?.name ?: "" })
+                    info(R.drawable.ic_layers, l.t(R.string.system), when (way) { "net" -> net?.let { "${it.name}\n${it.version}" } ?: l.t(R.string.from_an_address); "file" -> file?.pack?.let { hint0(it) + "\n" + it.offerVersion } ?: ""; else -> source?.name ?: "" })
                     if (way == "net") info(R.drawable.ic_download, l.t(R.string.download), when {
                         cachedHit != null -> l.t(R.string.using_cached_package)
                         partialHit != null && keepZip -> l.t(R.string.resume_progress_line, Meter.size(partialHit.downloaded), Meter.size(partialHit.total))
