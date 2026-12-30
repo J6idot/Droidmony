@@ -39,7 +39,7 @@
     <string name="no_limit">Nessun limite</string>
     <string name="limited">Limitato</string>
     <string name="android_leaves_droidmony_running">Android lasciera\' girare Droidmony.</string>
-    <string name="tap_lift_the_limit_and">Clicca su “Rimuovi il limite della batteria” e consenti il popup.</string>
+    <string name="tap_lift_the_limit_and">Clicca su “Rimuovi il limite” e consenti il popup.</string>
     <string name="lift_the_limit_on_processes">Rimuovi il limite sui processi</string>
     <string name="android_allows_32_child_processes">Android permette solo 32 processi child. HarmonyOS utilizza più di 100 processi, e vengono terminati se ne sono troppi.</string>
     <string name="what_droidmony_may_use">Cosa potrebbe usare Droidmony</string>
@@ -51,7 +51,7 @@
     <string name="only_for_the_name_of">Serve soltanto per il nome del WI-Fi.</string>
     <string name="all_is_ready">E\' tutto pronto!</string>
     <string name="a_limit_is_still_on">C\'e\' ancora un limite</string>
-    <string name="next_comes_a_container_one">Il prossimo passaggio è creare un container, ovvero HarmonyOS.</string>
+    <string name="next_comes_a_container_one">Il prossimo passaggio e\' creare un container, ovvero HarmonyOS.</string>
     <string name="battery_limit">Limite della batteria</string>
     <string name="limit_on_processes">Limite sui processi</string>
     <string name="create_one_later">Creane uno dopo</string>
@@ -59,7 +59,7 @@
     <string name="background_autostart">Avvio automatico in background</string>
     <string name="switch_it_on_for_droidmony">Attivalo per Droidmony</string>
     <string name="disable_child_process_restrictions">Disattiva i limiti sui processi child</string>
-    <string name="harmonyos_can_start_all_its">HarmonyOS può avviare i suoi processi.</string>
+    <string name="harmonyos_can_start_all_its">HarmonyOS potra\' avviare i suoi processi.</string>
     <string name="the_menu_is_open">Il menu e\' aperto</string>
     <string name="these_buttons_work_while_harmonyos">Questi tasti funzionano quando gira HarmonyOS.</string>
     <string name="back">Indietro</string>
@@ -128,7 +128,7 @@
     <!-- %1$s: a size, like 7 GB -->
     <string name="free">%1$s liberi</string>
     <!-- %1$s: a size, like 7 GB; %2$s: a size, like 7 GB -->
-    <string name="while_it_is_made_about">%1$s while it is made, about %2$s afterwards</string>
+    <string name="while_it_is_made_about">Occupera\' %1$s durante la fase di creazione, dopodiche\' %2$s.</string>
     <string name="stop">Vuoi fermare il processo?</string>
     <string name="what_has_been_made_so">Se fermi il processo, tutto quello che e\' stato creato fin\'ora verra\' eliminato.</string>
     <string name="stop_create">Ferma</string>
@@ -146,5 +146,45 @@
     <string name="make_the_security_chip">Creo il chip di sicurezza</string>
     <string name="finish">Finito</string>
 
+    <!-- ==== Logs ==== -->
 
+    <string name="all_logs_are_saved">Tutti i log sono stati salvati.</string>
+    <!-- %1$s: what the system said -->
+    <string name="could_not_be_saved">Non e\' stato possibile salvare questo: %1$s</string>
+    <!-- %1$s: name of the log -->
+    <string name="clear_the_log">Vuoi pulire il log “%1$s”?</string>
+    <string name="this_cannot_be_undone">Questa operazione non e\' recuperabile.</string>
+    <string name="clear">Pulisci</string>
+    <string name="go_on">Go on</string>
+    <string name="pause">Pausa</string>
+    <string name="save_all_logs">Salva tutti i log</string>
+    <string name="stop_recording_harmonyos_log">Interrompi la registrazione dei log HarmonyOS</string>
+    <string name="always_record_harmonyos_log">Registra sempre i log HarmonyOS</string>
+    <string name="off_from_the_next_start">Non verra\' piu\' registrato il log a partire dal prossimo boot.</string>
+    <string name="harmonyos_log_is_now_written">Sto salvando i log di HarmonyOS.</string>
+    <string name="save_what_is_shown">Salva tutto cio\' che si vede al momento</string>
+    <string name="last_start">Ultimo avvio</string>
+    <!-- %1$s: how many starts ago -->
+    <string name="before">%1$s before</string>
+    <string name="filter">Filtra</string>
+    <string name="empty">Vuoto</string>
+    <string name="info">Info</string>
+    <string name="warnings">Attenzione</string>
+    <string name="errors">Errori</string>
+    <string name="no_crash_reports">Nessun crash report</string>
+    <string name="the_log_is_empty">Il log e\' vuoto</string>
+
+    <!-- ==== Root shell ==== -->
+
+    <string name="copy_all">Copia tutto</string>
+    <string name="new_shell">Nuovo terminale</string>
+    <string name="the_shell_runs_inside_it">Il terminale gira all\'interno di HarmonyOS come root.</string>
+    <string name="the_shell_has_ended_open">Il terminale e\' stato chiuso. Riaprilo.</string>
+    <string name="paste">Incolla</string>
+
+    <!-- ==== Settings of Droidmony ==== -->
+    <!-- ==== Buttons and other things that are on many pages ==== -->
+
+    <string name="later">Dopo</string>
+    <string name="change">Cambia</string>
 </resources>
