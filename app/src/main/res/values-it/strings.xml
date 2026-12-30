@@ -4,8 +4,8 @@
 
     <!-- ==== Setup ==== -->
 
-    <string name="allowed">Allowed</string>
-    <string name="not_allowed">Not allowed</string>
+    <string name="allowed">Permesso</string>
+    <string name="not_allowed">Non permesso</string>
     <string name="begin">Inizia</string>
     <string name="lift_the_limit">Rimuovi il limite</string>
     <string name="next">Avanti</string>
@@ -204,7 +204,7 @@
     <string name="stopped">Non in esecuzione</string>
     <string name="done_containers">Fatto</string>
     <string name="waiting_for_the_network">Attendo la connessione...</string>
-    <string name="under_a_minute_left">meno di un minuto...</string>
+    <string name="under_a_minute_left">Meno di un minuto...</string>
     <!-- %1$s: minutes -->
     <string name="about_min_left">Mancano %1$s minuti</string>
     <string name="settings">Impostazioni</string>
@@ -218,8 +218,8 @@
     <string name="about_will_be_used_wi">Circa %1$s verranno scaricati. E\' consigliato utilizzare il WI-FI.</string>
     <string name="download">Scarica</string>
     <string name="not_enough_space">Non hai abbastanza spazio</string>
-    <string name="where_does_the_system_come">Where does the system come from?</string>
-    <string name="a_container_is_one_harmonyos">A container is one HarmonyOS of its own.</string>
+    <string name="where_does_the_system_come">Da dove vuoi scaricare il sistema?</string>
+    <string name="a_container_is_one_harmonyos">Un container gira una versione di Android</string>
     <string name="download_from_huawei">Scarica dai server HUAWEI</string>
     <string name="the_official_package_from_huaweis">Scarica il pacchetto ufficiale proveniente direttamente dal server HUAWEI.</string>
     <string name="a_saved_firmware">Un firmware locale</string>
@@ -251,13 +251,13 @@
     <string name="stop_2">Ferma</string>
     <string name="open">Apri</string>
     <string name="try_again">Riprova</string>
-    <string name="check_the_firmware">Check the firmware</string>
-    <string name="download_and_unpack">Scarico e estraggo</string>
+    <string name="check_the_firmware">Controllo il firmware</string>
+    <string name="download_and_unpack">Scarico e unzippo</string>
     <string name="unpack">Sto estraendo</string>
-    <string name="unpack_the_rest">Estrai il resto</string>
-    <string name="adapt_it_to_the_phone">Adatto il firmware al tuo telefono</string>
-    <string name="make_the_security_chip">Creo il chip di sicurezza</string>
-    <string name="finish">Finito</string>
+    <string name="unpack_the_rest">Sto estraendo il resto</string>
+    <string name="adapt_it_to_the_phone">Sto adattando il firmware al tuo telefono</string>
+    <string name="make_the_security_chip">Sto creando il chip di sicurezza</string>
+    <string name="finish">Finito!</string>
 
     <!-- ==== Logs ==== -->
 
