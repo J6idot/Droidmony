@@ -187,4 +187,32 @@
 
     <string name="later">Dopo</string>
     <string name="change">Cambia</string>
+
+    <!-- ==== Recovery ==== -->
+
+    <string name="restart_harmonyos">Riavvia HarmonyOS</string>
+    <string name="factory_reset">Ripristino di fabbrica</string>
+    <string name="turn_developer_options_off">Disattiva la modalita\' sviluppatore</string>
+    <string name="switch_off_recovery">Spegni</string>
+    <string name="developer_options_are_off">La modalita\' sviluppatore non e\' attiva.</string>
+    <string name="all_apps_accounts_photos_and">Tutti i dati all\'interno di questo container verranno eliminati. Quest\' operazione non e\' reversibile. I dati di Android rimarranno intatti.</string>
+    <string name="delete_everything">Elimina tutto</string>
+    <string name="done_harmonyos_starts_like_a">Fatto. HarmonyOS e\' stato resettato.</string>
+    <!-- %1$s: what the system said -->
+    <string name="that_did_not_work">That did not work: %1$s</string>
+    <string name="deleting_recovery">Sto eliminando…</string>
+    <string name="droidmony_recovery">Droidmony recovery</string>
+    <string name="inspecting_packages">Controllo i pacchetti…</string>
+    <string name="package_signed">Firmato</string>
+    <string name="package_unsigned">Non firmato (verra\' firmato sul telefono)</string>
+    <string name="declared_permissions">Permessi dichiarati: (%1$s)</string>
+    <string name="no_permissions_requested">Nessun permesso speciale richiesto.</string>
+    <string name="drop_hap_or_choose">Trascina un file .hap / .hsp / .app qui, oppure premi per scegliere un file.</string>
+    <string name="open_address_in_browser">Apri nel browser (clicca qui per copiare)</string>
+    <string name="lan_closes_in">La sessione verra\' terminata tra %1$s secondi.</string>
+    <string name="no_lan_address">No Wi-Fi or hotspot IPv4 found. Connect to Wi-Fi, enable hotspot, or use adb forward on 127.0.0.1.</string>
+    <string name="uploading_package">Ricevo il pacchetto %1$s…</string>
+    <string name="received_packages">Ricevuto il pacchetto (%1$s)</string>
+    <string name="lan_url_copied">Indirizzo copiato nella clipboard.</string>
+
 </resources>
