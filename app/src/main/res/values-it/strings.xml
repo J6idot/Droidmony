@@ -265,6 +265,11 @@
     <string name="adapt_it_to_the_phone">Adatto il firmware al tuo telefono</string>
     <string name="make_the_security_chip">Sto creando il chip di sicurezza</string>
     <string name="finish">Finito!</string>
+    <string name="add_firmware_folder">Aggiungi una cartella da scannerizzare</string>
+    <string name="add_firmware_folder_note">Permetti di scannerizzare una cartella come Download/Droidmony</string>
+    <string name="saved_firmware_list">Pacchetti salvati</string>
+    <string name="local_firmware_packages_note">Gestisci i vari pacchetti</string>
+    <string name="local_firmware_packages">Pacchetti firmware locali</string>
 
     <!-- ==== Logs ==== -->
 
