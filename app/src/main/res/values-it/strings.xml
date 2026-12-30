@@ -13,104 +13,18 @@
     <string name="done">Fatto</string>
     <string name="welcome_to_droidmony">Benvenuto a Droidmony</string>
     <string name="requirements">Requisiti</string>
-    <string name="what_it_takes_to_run">What it takes to run HarmonyOS.</string>
+    <string name="what_it_takes_to_run">Questi sono i requisiti per far girare HarmonyOS.</string>
     <string name="chip">Chip</string>
     <!-- %1$s: name of the chip -->
-    <string name="needs_adreno_or_mali">%1$s · needs an Adreno or Mali GPU</string>
+    <string name="needs_adreno_or_mali">%1$s · Serve un Adreno o una GPU Mali.</string>
     <!-- %1$s: version of Android -->
-    <string name="needs_12_or_newer">%1$s · needs 12 or newer</string>
+    <string name="needs_12_or_newer">%1$s · Serve Android 12 oppure una versione più recente.</string>
     <string name="kernel">Kernel</string>
     <!-- %1$s: version of the kernel -->
-    <string name="needs_4_19_or_newer">%1$s · needs 4.19 or newer</string>
+    <string name="needs_4_19_or_newer">%1$s · Serve la versione 4.19 oppure una versione più recente.</string>
     <!-- %1$s: amount of memory, like 8 GB -->
-    <string name="needs_6_gb_or_more">%1$s · needs 6 GB or more</string>
+    <string name="needs_6_gb_or_more">%1$s · Servono 6GB o di più.</string>
     <string name="free_space">Spazio libero</string>
     <!-- %1$s: free space, like 20 GB; %2$s: space that is needed -->
-    <string name="needs">%1$s · needs %2$s</string>
-    <string name="only_adreno_and_mali_are_supported">HarmonyOS can only draw its screen on Adreno (Snapdragon) and newer Mali or Immortalis GPUs, from Mali-G310, G610 and G710 on.</string>
-    <string name="linux_4_19_or_newer">Linux 4.19 or newer is needed.</string>
-    <string name="not_enough_memory">Not enough memory</string>
-    <string name="memory_too_low">At least 6 GB of RAM is needed. On phones with less memory, Android closes Droidmony while HarmonyOS is starting.</string>
-    <string name="memory_tight">6 GB of RAM is tight for HarmonyOS, and Android may close it under load. 8 GB or more is recommended.</string>
-    <!-- %1$s: a size, like 7 GB -->
-    <string name="creating_a_container_takes_make">Creating a container takes %1$s. Make some space first.</string>
-    <string name="lift_the_battery_limit">Lift the battery limit</string>
-    <string name="android_stops_apps_to_save">Android stops apps to save power. HarmonyOS then ends with the screen off or while you use another app.</string>
-    <string name="no_limit">Nessun limite</string>
-    <string name="limited">Limitato</string>
-    <string name="android_leaves_droidmony_running">Android leaves Droidmony running.</string>
-    <string name="tap_lift_the_limit_and">Tap “Lift the limit” and answer “Allow”.</string>
-    <string name="samsungs_own_setting">Samsung\'s own setting</string>
-    <string name="xiaomis_own_setting">Xiaomi\'s own setting</string>
-    <string name="lift_the_limit_on_processes">Lift the limit on processes</string>
-    <string name="android_allows_32_child_processes">Android allows 32 child processes for all apps together. HarmonyOS needs more than 100, and is ended when they are too many.</string>
-    <string name="what_droidmony_may_use">What Droidmony may use</string>
-    <string name="all_of_it_can_be">All of it can be left out, and changed later in the settings.</string>
-    <string name="notifications">Notifications</string>
-    <string name="progress_of_a_download_and">Progress of a download, and a running container</string>
-    <string name="camera_and_microphone">Camera and microphone</string>
-    <string name="for_the_apps_inside_harmonyos">For the apps inside HarmonyOS</string>
-    <string name="location">Location</string>
-    <string name="only_for_the_name_of">Only for the name of the Wi-Fi, which Android tells no app without</string>
-    <string name="all_is_ready">All is ready</string>
-    <string name="a_limit_is_still_on">A limit is still on</string>
-    <string name="next_comes_a_container_one">Next comes a container: one HarmonyOS of its own.</string>
-    <string name="android_can_stop_harmonyos_while">Android can stop HarmonyOS while a limit is on. Tap a limit to lift it.</string>
-    <string name="battery_limit">Battery limit</string>
-    <string name="limit_on_processes">Limit on processes</string>
-    <string name="create_one_later">Create one later</string>
-    <string name="never_auto_sleeping_apps">Never auto sleeping apps</string>
-    <string name="add_droidmony_to_the_list">Add Droidmony to the list</string>
-    <string name="background_autostart">Background autostart</string>
-    <string name="switch_it_on_for_droidmony">Switch it on for Droidmony</string>
-    <string name="disable_child_process_restrictions">Disable child process restrictions</string>
-    <string name="harmonyos_can_start_all_its">HarmonyOS can start all its processes.</string>
-    <string name="androids_settings_have_no_switch">Android\'s settings have no switch for it here. It takes a computer with adb.</string>
-    <string name="two_steps_in_androids_settings">Two steps in Android\'s settings.</string>
-    <string name="in_software_information_tap_build">In “Software information”, tap “Build number” seven times</string>
-    <string name="tap_os_version_seven_times">Tap “OS version” seven times</string>
-    <string name="tap_build_number_seven_times">Tap “Build number” seven times</string>
-    <string name="n_1_developer_options">1. Developer options</string>
-    <string name="on">On</string>
-    <string name="n_2_the_switch">2. The switch</string>
-    <string name="if_the_switch_is_not">If the switch is not there</string>
-    <string name="developer_options_stay_on_switched">Developer options stay on: switched off, Android sets the limit again. A limit lifted with device_config alone is not shown here.</string>
-    <string name="copy">Copy</string>
-    <string name="with_adb_from_a_computer">With adb, from a computer</string>
-    <string name="copy_the_command">Copy the command</string>
-    <string name="open_developer_options">Open developer options</string>
-    <string name="open_about_phone">Open “About phone”</string>
-    <!-- %1$s: number of fingers -->
-    <plurals name="that_was_fingers_swipe_with">
-        <item quantity="one">That was %1$s finger. Swipe with three.</item>
-        <item quantity="other">That was %1$s fingers. Swipe with three.</item>
-    </plurals>
-    <string name="begin_further_to_the_left">Begin further to the left.</string>
-    <string name="begin_further_up_on_the">Begin further up on the screen.</string>
-    <string name="swipe_a_little_further_straight">Swipe a little further, straight to the right.</string>
-    <string name="swipe_a_little_further_straight_practice">Swipe a little further, straight down.</string>
-    <string name="android_used_the_three_fingers">Android used the three fingers for a gesture of its own, such as a screenshot. Switch to the button on the screen below.</string>
-    <string name="open_the_menu_with_three">Open the menu with three fingers</string>
-    <string name="open_the_menu_with_the">Open the menu with the button</string>
-    <string name="while_harmonyos_runs_this_gesture">While HarmonyOS runs, this gesture opens the menu with the keyboard, the lock and the power switch. Upright you swipe down from the top, sideways from the left to the right.</string>
-    <string name="while_harmonyos_runs_this_button">While HarmonyOS runs, this button opens the menu with the keyboard, the lock and the power switch. Drag it anywhere on the screen.</string>
-    <string name="done_practice">Done</string>
-    <string name="try_it_now">Try it now</string>
-    <string name="the_same_swipe_opens_the">The same swipe opens the menu while HarmonyOS runs.</string>
-    <string name="the_same_button_is_there">The same button is there while HarmonyOS runs.</string>
-    <string name="tap_the_round_button_on">Tap the round button on the screen.</string>
-    <string name="put_three_fingers_on_the">Put three fingers on the left part of the screen and swipe to the right.</string>
-    <string name="put_three_fingers_on_the_practice">Put three fingers on the upper part of the screen and swipe down.</string>
-    <string name="does_the_gesture_get_in">Does the gesture get in the way?</string>
-    <string name="if_three_fingers_already_do">If three fingers already do something else in Android, such as a screenshot, use a button on the screen. It can be changed later in the settings.</string>
-    <string name="use_a_button_on_the">Use a button on the screen</string>
-    <string name="the_menu_is_open">The menu is open</string>
-    <string name="these_buttons_work_while_harmonyos">These buttons work while HarmonyOS runs.</string>
-    <string name="back">Back</string>
-    <string name="lock">Lock</string>
-    <string name="keyboard">Keyboard</string>
-    <string name="meter">Meter</string>
-    <string name="stay_on">Stay on</string>
-    <string name="close">Close</string>
-
+    <string name="needs">%1$s · Servono %2$s.</string>
 </resources>
