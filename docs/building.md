@@ -10,7 +10,7 @@ Once:
 
 1. `sh tools/sysroot.sh` puts the headers for HarmonyOS' side into `build/sysroot`.
 2. `MESA=GIT_CHECKOUT sh drivers/mesa/mesa.sh` builds Turnip and OpenGL ES (`build/vulkan.tu.so`, `build/gles`). The commit is named in the script.
-3. `sh drivers/mali/mali.sh` fetches Mesa and the patches for Arm's kernel driver at the commits named in it, and builds PanVK (`build/vulkan.mali.so`). On Linux only; the packages it needs are in `.github/actions/parts/action.yml`. For Kirin 990 / Mali-G76 (HarmonyOS 4.2), `sh drivers/mali/kirin.sh` instead fetches Mesa 27 and the soulexit PanVK patches at fixed commits and builds the same output; it needs clang 20 matching the sysroot headers (see [Kirin 990 notes](kirin990.md), including a Docker invocation for macOS). Inside a container that should ignore a workstation's `local.env`, set `DROIDMONY_IGNORE_LOCAL_ENV=1`.
+3. `sh drivers/mali/mali.sh` and `sh drivers/mali/kirin.sh` fetch Mesa and the patches for Arm's kernel driver at fixed commits and build both PanVK drivers (`build/vulkan.mali.so` for CSF GPUs and `build/vulkan.mali.jm.so` for Job Manager GPUs such as Kirin 990 / Mali-G76 on HarmonyOS 4.2). On Linux only; the packages they need are in `.github/actions/parts/action.yml` (see [Kirin 990 notes](kirin990.md) for a Docker invocation on macOS). Inside a container that should ignore a workstation's `local.env`, set `DROIDMONY_IGNORE_LOCAL_ENV=1`.
 4. `sh chip/build.sh` fetches OpenHarmony's sources and builds the security chip (`build/chip`). The commits are in `chip/sources.txt`; `REF=master` takes the newest instead. No firmware is needed: the names of HarmonyOS' functions in `chip/names.txt` are enough for the linker.
 
 Then:
@@ -21,6 +21,10 @@ Then:
 `VARIANT=debug sh build.sh` makes one whose files `adb shell run-as moe.n4tsu.ash` can read. Do not give that one to others.
 
 **The key.** The first build makes `build/debug.jks`. Another one is named by `DROIDMONY_KEY`, `DROIDMONY_KEY_ALIAS` and `DROIDMONY_KEY_PASS_FILE`, a file with nothing but the passphrase; `VARIANT=debug` never uses it. Android accepts an update only with the same key; with another one the app has to be removed first, and every container goes with it. How a release is made: [releasing.md](releasing.md).
+
+**Droidmony Tools**, the app for HarmonyOS in `harmony/`, is compiled by DevEco Studio, which GitHub does not have. So what it compiles lies in the repository, as `tools/inside.zip`, and `build.sh` makes the package from it, with the version name and code of Droidmony itself. After a change in `harmony/` run `sh harmony/build.sh` and commit `tools/inside.zip` with it. Until then GitHub builds the app without Droidmony Tools and says so; a release stops.
+
+The same sources give the same file with the same DevEco Studio, so everybody can check it. In a pull request of somebody else the file is not taken over but compiled anew.
 
 ## Tests
 * `sh tests/display.sh` uses the NDK and adb to test display registration, buffer allocation and frame fences on an Android phone. It needs no firmware or installed app. The Android handler acknowledges the frame without a visible surface, so this checks the display protocol only.
@@ -40,4 +44,5 @@ Then:
 | `drivers/` | HarmonyOS' side of the hardware, and the patch for Mesa |
 | `protocol/` | what `native/` and `drivers/` say to each other |
 | `chip/` | the security chip as software |
+| `harmony/` | Droidmony Tools, the app for HarmonyOS |
 | `overlay/` | files laid over a firmware's |
